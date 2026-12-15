@@ -1,0 +1,50 @@
+{
+  "name": "dsh-plugin-mail",
+  "version": "0.1.0",
+  "description": "Unified multi-account IMAP/SMTP mail tools and native Settings UI for DSH (QQ Mail, Gmail, 163, Outlook, custom).",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.1-rc.1 || >=0.3.0-0"
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.1 || >=0.3.0-0"
+  },
+  "dependencies": {
+    "html-to-text": "^9.0.5",
+    "imapflow": "^1.0.175",
+    "mailparser": "^3.7.2",
+    "nodemailer": "^6.10.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "license": "MIT"
+}
